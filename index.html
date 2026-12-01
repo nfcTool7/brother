@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Максу, с днём рождения!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2a2de0; --bg2:#1f22b8; --ink:#fff8ee; --sun:#ffd23f; --pink:#ff5c8a; --card:rgba(255,248,238,.1);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1a1c8f;--bg2:#12136a;--ink:#fff3e0;--card:rgba(255,243,224,.08)}
+}
+:root[data-theme="dark"]{--bg:#1a1c8f;--bg2:#12136a;--ink:#fff3e0;--card:rgba(255,243,224,.08)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Onest,system-ui,sans-serif;font-size:18px;line-height:1.55;overflow-x:hidden}
+h1,h2{font-family:Unbounded,Impact,sans-serif;font-weight:900;line-height:1;margin:0}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.hero{min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:48px 20px;background:radial-gradient(ellipse at 50% 100%,var(--bg2),var(--bg) 70%)}
+.name{font-size:clamp(56px,19vw,240px);letter-spacing:-.03em;color:var(--sun);text-shadow:0 .05em 0 var(--pink);margin:12px 0 8px;display:flex}
+.name span{display:inline-block;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.name span:hover{transform:translateY(-.12em) rotate(-6deg)}
+.lead{font-size:clamp(20px,4vw,28px);max-width:30ch;margin:0 auto 24px;min-height:2.6em}
+.cake{width:150px;height:auto;margin-bottom:12px}
+.flame{transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate;transition:opacity .3s}
+.out .flame{opacity:0;animation:none}
+.smoke{opacity:0}
+.out .smoke{animation:smoke 1.6s ease-out}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.1) rotate(3deg)}}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-30px)}}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:999px;padding:16px 32px;background:var(--sun);color:#1a1c8f;box-shadow:0 5px 0 var(--pink);transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--pink)}
+button:active{transform:translateY(5px);box-shadow:0 0 0 var(--pink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+section{max-width:860px;margin:0 auto;padding:72px 22px}
+h2{font-size:clamp(30px,7vw,56px);margin-bottom:36px;color:var(--sun)}
+.wish{display:flex;gap:18px;align-items:baseline;padding:22px 0;border-top:2px solid var(--card)}
+.wish b{font-family:Unbounded,sans-serif;font-size:clamp(24px,6vw,44px);font-weight:800;line-height:1.15;color:var(--pink)}
+.wish p{margin:0;font-size:clamp(17px,2.6vw,20px)}
+.wish{flex-wrap:wrap}
+footer{text-align:center;padding:40px 20px 72px;font-size:clamp(22px,5vw,34px);color:var(--sun);font-family:Unbounded,sans-serif;font-weight:800}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="hero" id="hero">
+  <svg class="cake" viewBox="0 0 150 140" role="img" aria-label="Торт со свечой">
+    <g class="smoke"><path d="M75 28c-8-8 8-14 0-24" fill="none" stroke="#fff8ee" stroke-width="3" stroke-linecap="round"/></g>
+    <path class="flame" d="M75 6c10 12 12 20 0 28-12-8-10-16 0-28z" fill="#ffd23f" stroke="#ff5c8a" stroke-width="3"/>
+    <rect x="70" y="32" width="10" height="30" rx="3" fill="#ff5c8a"/>
+    <rect x="20" y="62" width="110" height="34" rx="10" fill="#fff8ee"/>
+    <path d="M20 76c14 12 26-6 40 4s26-8 40 2 20-4 30 0v-20H20z" fill="#ff5c8a"/>
+    <rect x="10" y="96" width="130" height="36" rx="10" fill="#ffd23f"/>
+  </svg>
+  <p class="lead" id="lead">Братишка, сегодня твой день. Загадай желание и задуй свечу.</p>
+  <h1 class="name" id="name" aria-label="Максу"><span>М</span><span>А</span><span>К</span><span>С</span><span>У</span></h1>
+  <button id="blow" type="button">Задуть свечу</button>
+</header>
+
+<section>
+  <h2>Что я тебе желаю</h2>
+  <div class="wish"><b>Чтобы всё было и за это ничего не было</b></div>
+</section>
+
+
+<footer>Лучшему старшему брату</footer>
+
+<script>
+(function(){
+  var cv=document.getElementById('fx'),cx=cv.getContext('2d'),P=[],run=false;
+  var cols=['#ffd23f','#ff5c8a','#fff8ee','#7df3c4','#8ab4ff'];
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){cv.width=innerWidth;cv.height=innerHeight}
+  size();addEventListener('resize',size);
+  function burst(x,y,n){
+    for(var i=0;i<n;i++){
+      var a=Math.random()*Math.PI*2,s=4+Math.random()*10;
+      P.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,w:6+Math.random()*8,h:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],l:140+Math.random()*80});
+    }
+    if(!run){run=true;requestAnimationFrame(tick)}
+  }
+  function tick(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    P=P.filter(function(p){return p.l>0&&p.y<cv.height+30});
+    P.forEach(function(p){
+      p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l--;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();
+    });
+    if(P.length){requestAnimationFrame(tick)}else{run=false;cx.clearRect(0,0,cv.width,cv.height)}
+  }
+  var hero=document.getElementById('hero'),lead=document.getElementById('lead'),blow=document.getElementById('blow');
+  blow.addEventListener('click',function(){
+    hero.classList.add('out');
+    lead.textContent='Ура! Пусть всё, что загадал, сбудется.';
+    blow.textContent='Ещё раз!';
+    if(!reduce){burst(innerWidth/2,innerHeight*.45,160);setTimeout(function(){burst(innerWidth*.2,innerHeight*.6,80);burst(innerWidth*.8,innerHeight*.6,80)},250)}
+  });
+  document.querySelectorAll('.name span').forEach(function(s){
+    s.addEventListener('click',function(e){if(!reduce)burst(e.clientX,e.clientY,40)});
+  });
+})();
+</script>
+</body>
+</html>
